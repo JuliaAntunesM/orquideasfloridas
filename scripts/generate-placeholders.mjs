@@ -56,8 +56,11 @@ function svg(image, i) {
 </svg>`;
 }
 
+let count = 0;
 for (const [i, image] of images.entries()) {
+  if (!image.file.endsWith('.svg')) continue;
   writeFileSync(join(outDir, image.file), svg(image, i));
+  count += 1;
 }
 
-console.log(`Gerados ${images.length} placeholders em public/images/`);
+console.log(`Gerados ${count} placeholders em public/images/`);
