@@ -1,5 +1,6 @@
 import { imageAlt, imageSrc } from '../data/imageManifest';
 import type { EducationalContent } from '../data/educationalMessages';
+import { StickyCTA } from './StickyCTA';
 
 interface Props {
   content: EducationalContent;
@@ -12,12 +13,12 @@ interface Props {
 export function EducationalScreen({ content, ctaLabel, objectionText, onContinue }: Props) {
   return (
     <div className="screen-enter text-center">
-      <h1 className="font-display text-[26px] sm:text-[32px] font-semibold leading-tight text-forest">
+      <h1 className="font-display text-[24px] sm:text-[30px] font-semibold leading-tight text-forest">
         {content.title}
       </h1>
 
       {content.image && (
-        <div className="mx-auto mt-6 aspect-[4/3] w-full max-w-[420px] overflow-hidden rounded-2xl bg-sage shadow-sm">
+        <div className="mx-auto mt-4 aspect-[16/9] w-full max-w-[420px] overflow-hidden rounded-2xl bg-sage shadow-sm">
           <img
             src={imageSrc(content.image)}
             alt={imageAlt(content.image)}
@@ -28,24 +29,18 @@ export function EducationalScreen({ content, ctaLabel, objectionText, onContinue
       )}
 
       {content.text && (
-        <p className="mx-auto mt-5 max-w-[440px] text-[16px] leading-relaxed text-ink">
+        <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-relaxed text-ink">
           {content.text}
         </p>
       )}
 
       {objectionText && (
-        <p className="mx-auto mt-4 max-w-[440px] rounded-2xl border border-line bg-white px-5 py-4 text-[16px] leading-relaxed text-forest shadow-sm">
+        <p className="mx-auto mt-4 max-w-[440px] rounded-2xl border border-line bg-white px-5 py-4 text-[15px] leading-relaxed text-forest shadow-sm">
           {objectionText}
         </p>
       )}
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-7 min-h-[52px] w-full max-w-[420px] rounded-2xl bg-forest px-6 text-[17px] font-semibold text-white transition-colors hover:bg-forest/90"
-      >
-        {ctaLabel}
-      </button>
+      <StickyCTA label={ctaLabel} onClick={onContinue} />
     </div>
   );
 }

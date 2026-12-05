@@ -29,14 +29,14 @@ export function MultipleChoiceQuestion({ node, title, subtitle, selected = [], o
 
   return (
     <div className="screen-enter">
-      <h1 className="font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="font-display text-[23px] sm:text-[28px] font-semibold leading-tight text-forest">
         {title}
       </h1>
-      <p className="mt-2 text-[16px] text-ink">
+      <p className="mt-1.5 text-[15px] text-ink">
         {subtitle ?? 'Você pode marcar mais de uma alternativa.'}
       </p>
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-4 flex flex-col gap-2">
         {options.map((opt) => {
           const active = checked.includes(opt.id);
           return (
@@ -46,7 +46,7 @@ export function MultipleChoiceQuestion({ node, title, subtitle, selected = [], o
               role="checkbox"
               aria-checked={active}
               onClick={() => toggle(opt.id)}
-              className={`flex min-h-[56px] w-full items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3 text-left transition-all ${
+              className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl border-2 bg-white px-3.5 py-2 text-left transition-all ${
                 active ? 'border-orchid bg-blush/20' : 'border-line hover:border-moss'
               }`}
             >
@@ -62,7 +62,7 @@ export function MultipleChoiceQuestion({ node, title, subtitle, selected = [], o
                   </svg>
                 )}
               </span>
-              <span className="text-[17px] font-medium leading-snug text-forest">{opt.label}</span>
+              <span className="text-[16px] font-medium leading-snug text-forest">{opt.label}</span>
             </button>
           );
         })}
@@ -72,7 +72,7 @@ export function MultipleChoiceQuestion({ node, title, subtitle, selected = [], o
         type="button"
         disabled={checked.length === 0}
         onClick={() => onConfirm(checked)}
-        className="mt-6 min-h-[52px] w-full rounded-2xl bg-forest px-6 text-[17px] font-semibold text-white transition-all enabled:hover:bg-forest/90 disabled:opacity-40"
+        className="mt-4 min-h-[52px] w-full rounded-2xl bg-forest px-6 text-[16px] font-semibold text-white transition-all enabled:hover:bg-forest/90 disabled:opacity-40"
       >
         Continuar
       </button>

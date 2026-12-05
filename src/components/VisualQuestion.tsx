@@ -20,12 +20,12 @@ export function VisualQuestion({ node, title, subtitle, selected = [], onSelect 
 
   return (
     <div className="screen-enter">
-      <h1 className="font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="vh-h1 font-display text-[23px] sm:text-[28px] font-semibold leading-tight text-forest">
         {title}
       </h1>
-      {subtitle && <p className="mt-2 text-[16px] text-ink">{subtitle}</p>}
+      {subtitle && <p className="mt-1.5 text-[15px] text-ink">{subtitle}</p>}
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="vh-tight mt-4 grid grid-cols-2 gap-2.5">
         {gridOptions.map((opt) => (
           <OptionCard
             key={opt.id}
@@ -43,7 +43,7 @@ export function VisualQuestion({ node, title, subtitle, selected = [], onSelect 
           key={opt.id}
           type="button"
           onClick={() => onSelect(opt.id)}
-          className={`mt-3 flex min-h-[56px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[17px] font-medium transition-all ${
+          className={`vh-opt mt-2.5 flex min-h-[48px] w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2 text-left text-[16px] font-medium transition-all ${
             selected.includes(opt.id)
               ? 'border-orchid bg-blush/30 text-forest'
               : 'border-line bg-white text-forest hover:border-moss'
@@ -53,7 +53,7 @@ export function VisualQuestion({ node, title, subtitle, selected = [], onSelect 
             <img
               src={imageSrc(opt.image)}
               alt={imageAlt(opt.image)}
-              className="h-12 w-12 shrink-0 rounded-xl object-cover"
+              className="h-10 w-10 shrink-0 rounded-lg object-cover"
               loading="lazy"
             />
           )}
@@ -82,13 +82,13 @@ function OptionCard({
       type="button"
       onClick={() => onSelect(id)}
       aria-pressed={selected}
-      className={`overflow-hidden rounded-2xl border-2 bg-white text-left transition-all ${
+      className={`overflow-hidden rounded-xl border-2 bg-white text-left transition-all ${
         selected
           ? 'border-orchid shadow-md ring-2 ring-orchid/20'
           : 'border-line hover:border-moss hover:shadow-sm'
       }`}
     >
-      <div className="aspect-[4/3] w-full bg-sage">
+      <div className="aspect-[16/9] vh-img w-full bg-sage">
         {image && (
           <img
             src={imageSrc(image)}
@@ -98,7 +98,7 @@ function OptionCard({
           />
         )}
       </div>
-      <div className="flex min-h-[52px] items-center px-3 py-2.5 text-[15px] font-medium leading-snug text-forest">
+      <div className="vh-label flex min-h-[44px] items-center px-2.5 py-2 text-[14px] font-medium leading-snug text-forest">
         {label}
       </div>
     </button>

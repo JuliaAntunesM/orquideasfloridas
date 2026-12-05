@@ -1,6 +1,7 @@
 import { PRIORITY_LABEL, valueLabel } from '../data/journeys';
 import { CONDITION_LABEL } from '../data/journeys';
 import { FREE_TIPS, DEFAULT_TIP } from '../data/resultTemplates';
+import { StickyCTA } from './StickyCTA';
 import type { QuizProfile } from '../types/quiz';
 
 interface Props {
@@ -56,44 +57,38 @@ export function ProfileSummary({ profile, onContinue }: Props) {
 
   return (
     <div className="screen-enter">
-      <h1 className="text-center font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="text-center font-display text-[24px] sm:text-[28px] font-semibold leading-tight text-forest">
         Já conhecemos melhor seu momento de cultivo!
       </h1>
-      <p className="mt-2 text-center text-[16px] text-ink">
+      <p className="mt-1.5 text-center text-[15px] text-ink">
         Veja o que descobrimos a partir das suas respostas.
       </p>
 
-      <div className="mt-6 rounded-2xl border border-line bg-white p-5 shadow-sm">
-        <dl className="flex flex-col gap-4">
+      <div className="mt-3 rounded-2xl border border-line bg-white p-3.5 shadow-sm">
+        <dl className="flex flex-col gap-2">
           {rows.map((r) => (
             <div key={r.label} className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage text-forest" aria-hidden="true">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage text-forest" aria-hidden="true">
                 {ICONS[r.icon]}
               </span>
               <div>
-                <dt className="text-[13px] font-medium uppercase tracking-wide text-ink">{r.label}</dt>
-                <dd className="text-[16px] font-medium text-forest">{r.value}</dd>
+                <dt className="text-[12px] font-medium uppercase tracking-wide text-ink">{r.label}</dt>
+                <dd className="text-[15px] font-medium leading-snug text-forest">{r.value}</dd>
               </div>
             </div>
           ))}
         </dl>
       </div>
 
-      <p className="mt-4 rounded-2xl bg-sage/70 px-5 py-4 text-[15px] leading-relaxed text-forest">
+      <p className="mt-2.5 rounded-2xl bg-sage/70 px-4 py-2.5 text-[14px] leading-relaxed text-forest">
         {tip}
       </p>
 
-      <p className="mt-5 text-center text-[16px] text-ink">
+      <p className="mt-3 text-center text-[14px] text-ink">
         Agora vamos entender o que você deseja conquistar para organizar seu plano de aprendizado.
       </p>
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-5 min-h-[52px] w-full rounded-2xl bg-forest px-6 text-[17px] font-semibold text-white transition-colors hover:bg-forest/90"
-      >
-        DEFINIR MEUS OBJETIVOS
-      </button>
+      <StickyCTA label="DEFINIR MEUS OBJETIVOS" onClick={onContinue} />
     </div>
   );
 }

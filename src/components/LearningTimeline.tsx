@@ -1,4 +1,5 @@
 import type { QuizProfile } from '../types/quiz';
+import { StickyCTA } from './StickyCTA';
 
 interface Props {
   profile: QuizProfile;
@@ -20,14 +21,14 @@ export function LearningTimeline({ profile, onContinue }: Props) {
 
   return (
     <div className="screen-enter">
-      <h1 className="font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="font-display text-[24px] sm:text-[28px] font-semibold leading-tight text-forest">
         Imagine cuidar das suas orquídeas com muito mais segurança daqui a 30 dias.
       </h1>
-      <p className="mt-3 text-[16px] leading-relaxed text-ink">
+      <p className="mt-2 text-[15px] leading-relaxed text-ink">
         Pequenos aprendizados podem transformar a maneira como você cuida das suas plantas.
       </p>
 
-      <ol className="relative mt-7 flex flex-col gap-5 border-l-2 border-line pl-6">
+      <ol className="relative mt-5 flex flex-col gap-4 border-l-2 border-line pl-6">
         {weeks.map((w, i) => (
           <li key={w.title} className="relative">
             <span
@@ -36,26 +37,20 @@ export function LearningTimeline({ profile, onContinue }: Props) {
             >
               {i + 1}
             </span>
-            <h2 className="text-[17px] font-semibold text-forest">
+            <h2 className="text-[16px] font-semibold text-forest">
               Semana {i + 1} — {w.title}
             </h2>
-            <p className="mt-1 text-[15px] leading-relaxed text-ink">{w.text}</p>
+            <p className="mt-0.5 text-[14px] leading-relaxed text-ink">{w.text}</p>
           </li>
         ))}
       </ol>
 
-      <p className="mt-6 rounded-2xl bg-sage/70 px-4 py-3 text-[13px] leading-relaxed text-ink">
+      <p className="mt-4 rounded-2xl bg-sage/70 px-4 py-3 text-[13px] leading-relaxed text-ink">
         Esta é uma sugestão de organização do aprendizado. O crescimento e a
         floração dependem da espécie e das condições de cultivo.
       </p>
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-6 min-h-[52px] w-full rounded-2xl bg-forest px-6 text-[17px] font-semibold text-white transition-colors hover:bg-forest/90"
-      >
-        QUERO ALCANÇAR MEU OBJETIVO
-      </button>
+      <StickyCTA label="QUERO ALCANÇAR MEU OBJETIVO" onClick={onContinue} />
     </div>
   );
 }

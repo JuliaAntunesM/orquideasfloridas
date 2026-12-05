@@ -1,5 +1,6 @@
 import { imageAlt, imageSrc } from '../data/imageManifest';
 import type { QuizProfile } from '../types/quiz';
+import { StickyCTA } from './StickyCTA';
 
 interface Props {
   profile: QuizProfile;
@@ -40,32 +41,32 @@ export function RNFMethod({ profile, onContinue }: Props) {
 
   return (
     <div className="screen-enter">
-      <p className="text-center text-[14px] font-semibold uppercase tracking-[0.2em] text-orchid">
+      <p className="text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-orchid">
         Método RNF
       </p>
-      <h1 className="mt-2 text-center font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="mt-1.5 text-center font-display text-[24px] sm:text-[28px] font-semibold leading-tight text-forest">
         Conheça o caminho para cuidar das orquídeas que você tanto ama.
       </h1>
-      <p className="mt-2 text-center text-[16px] text-ink">
+      <p className="mt-1.5 text-center text-[15px] text-ink">
         Uma sequência organizada de aprendizado baseada em três pilares.
       </p>
 
-      <div className="mt-6 flex flex-col gap-4">
+      <div className="mt-4 flex flex-col gap-3">
         {PILLARS.map((p) => {
           return (
             <div
               key={p.key}
-              className={`flex gap-4 rounded-2xl border-2 bg-white p-4 transition-all ${
+              className={`flex gap-3 rounded-2xl border-2 bg-white p-3 transition-all ${
                 highlight === p.key ? 'border-orchid shadow-md' : 'border-line'
               }`}
             >
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-sage">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-sage">
                 <img src={imageSrc(p.image)} alt={imageAlt(p.image)} className="h-full w-full object-cover" loading="lazy" />
               </div>
               <div>
-                <h2 className="flex items-center gap-2 text-[17px] font-semibold text-forest">
+                <h2 className="flex items-center gap-2 text-[16px] font-semibold text-forest">
                   <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-full text-[14px] font-bold text-white ${
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[13px] font-bold text-white ${
                       highlight === p.key ? 'bg-orchid' : 'bg-moss'
                     }`}
                     aria-hidden="true"
@@ -79,24 +80,18 @@ export function RNFMethod({ profile, onContinue }: Props) {
                     </span>
                   )}
                 </h2>
-                <p className="mt-1 text-[14px] leading-relaxed text-ink">{p.text}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-ink">{p.text}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      <p className="mt-6 text-center font-display text-[18px] italic text-forest">
+      <p className="mt-4 text-center font-display text-[16px] italic text-forest">
         Mais conhecimento. Menos tentativas. Mais confiança nos seus cuidados.
       </p>
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-6 min-h-[52px] w-full rounded-2xl bg-forest px-6 text-[17px] font-semibold text-white transition-colors hover:bg-forest/90"
-      >
-        QUERO CONHECER MEU PLANO
-      </button>
+      <StickyCTA label="QUERO CONHECER MEU PLANO" onClick={onContinue} />
     </div>
   );
 }

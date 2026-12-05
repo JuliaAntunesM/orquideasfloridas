@@ -34,6 +34,37 @@ body {
   }
 }
 
+/* Telas muito baixas (celulares pequenos): compacta para evitar scroll. */
+@media (max-height: 720px) {
+  .vh-img {
+    aspect-ratio: 21 / 9;
+  }
+  .vh-hide {
+    display: none !important;
+  }
+  .vh-small {
+    font-size: 10px !important;
+    margin-top: 3px !important;
+    line-height: 1.3 !important;
+  }
+  .vh-opt {
+    min-height: 40px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .vh-label {
+    min-height: 36px !important;
+    font-size: 13px !important;
+  }
+  .vh-h1 {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+  }
+  .vh-tight {
+    margin-top: 6px !important;
+  }
+}
+
 .screen-enter {
   animation: screen-in 0.35s ease-out both;
 }

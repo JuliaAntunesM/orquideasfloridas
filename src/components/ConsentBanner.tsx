@@ -18,7 +18,7 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/97 px-4 py-4 shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/97 px-4 py-4 shadow-lg"
     >
       <div className="mx-auto flex max-w-[520px] flex-col gap-3">
         <p className="text-[13px] leading-relaxed text-ink">

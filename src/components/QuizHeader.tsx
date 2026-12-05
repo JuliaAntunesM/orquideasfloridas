@@ -10,7 +10,7 @@ interface Props {
 export function QuizHeader({ progress, canGoBack, onBack }: Props) {
   return (
     <header className="sticky top-0 z-10 bg-cream/95 backdrop-blur-sm border-b border-line">
-      <div className="mx-auto max-w-[520px] px-4 pt-3 pb-3">
+      <div className="mx-auto max-w-[520px] px-4 pt-2 pb-2">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"

@@ -12,12 +12,12 @@ interface Props {
 export function TextQuestion({ node, title, subtitle, selected = [], onSelect }: Props) {
   return (
     <div className="screen-enter">
-      <h1 className="font-display text-[26px] sm:text-[30px] font-semibold leading-tight text-forest">
+      <h1 className="font-display text-[23px] sm:text-[28px] font-semibold leading-tight text-forest">
         {title}
       </h1>
-      {subtitle && <p className="mt-2 text-[16px] text-ink">{subtitle}</p>}
+      {subtitle && <p className="mt-1.5 text-[15px] text-ink">{subtitle}</p>}
 
-      <div className="mt-6 flex flex-col gap-3" role="radiogroup" aria-label={title}>
+      <div className="mt-4 flex flex-col gap-2" role="radiogroup" aria-label={title}>
         {(node.options ?? []).map((opt) => {
           const active = selected.includes(opt.id);
           return (
@@ -27,13 +27,13 @@ export function TextQuestion({ node, title, subtitle, selected = [], onSelect }:
               role="radio"
               aria-checked={active}
               onClick={() => onSelect(opt.id)}
-              className={`group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 bg-white px-4 py-3 text-left transition-all ${
+              className={`group flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border-2 bg-white px-3.5 py-2 text-left transition-all ${
                 active
                   ? 'border-orchid bg-blush/20 shadow-sm'
                   : 'border-line hover:border-moss hover:shadow-sm'
               }`}
             >
-              <span className="text-[17px] font-medium leading-snug text-forest">
+              <span className="text-[16px] font-medium leading-snug text-forest">
                 {opt.label}
               </span>
               <span

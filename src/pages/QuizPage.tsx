@@ -10,7 +10,6 @@ import { LearningTimeline } from '../components/LearningTimeline';
 import { RNFMethod } from '../components/RNFMethod';
 import { TransitionScreen } from '../components/TransitionScreen';
 import { ConsentBanner } from '../components/ConsentBanner';
-import { Footer } from '../components/Footer';
 import { useInitialQuizState } from '../hooks/useSession';
 import { useQuiz } from '../hooks/useQuiz';
 import { useTracking, trackQuestionAnswered, trackQuizStart } from '../hooks/useTracking';
@@ -65,16 +64,16 @@ export function QuizPage() {
     <div className="flex min-h-screen flex-col bg-cream">
       <QuizHeader progress={quiz.progress} canGoBack={quiz.canGoBack} onBack={quiz.back} />
 
-      <main className="mx-auto w-full max-w-[520px] flex-1 px-4 pb-10 pt-6 sm:px-6">
+      <main className="mx-auto w-full max-w-[520px] flex-1 px-4 pb-8 pt-4 sm:px-6">
         {quiz.nodeId === 'q1' && (
-          <div className="screen-enter mb-6 text-center">
-            <span className="inline-block rounded-full bg-sage px-4 py-1.5 text-[13px] font-semibold uppercase tracking-wide text-forest">
+          <div className="screen-enter mb-3 text-center">
+            <span className="inline-block rounded-full bg-sage px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-forest">
               Quiz gratuito • {BRAND.quizDurationMinutes} minutos
             </span>
-            <h1 className="mt-4 font-display text-[28px] sm:text-[34px] font-bold leading-tight text-forest">
+            <h1 className="vh-h1 mt-2 font-display text-[22px] sm:text-[30px] font-bold leading-tight text-forest">
               {entryHeadline(profile)}
             </h1>
-            <p className="mx-auto mt-3 max-w-[440px] text-[16px] leading-relaxed text-ink">
+            <p className="vh-hide mx-auto mt-1.5 max-w-[440px] text-[14px] leading-snug text-ink">
               {DEFAULT_SUB}
             </p>
           </div>
@@ -83,13 +82,19 @@ export function QuizPage() {
         {renderNode()}
 
         {quiz.nodeId === 'q1' && (
-          <p className="mt-8 text-center text-[13px] text-ink">
+          <p className="vh-small mt-3 text-center text-[12px] text-ink">
             Quiz gratuito • Personalizado • Sem compromisso
+          </p>
+        )}
+        {quiz.nodeId === 'q1' && (
+          <p className="vh-small mt-1 text-center text-[11px] text-ink/70">
+            <a href="/privacidade" className="underline-offset-2 hover:underline">Privacidade</a>
+            {' · '}
+            <a href="/termos" className="underline-offset-2 hover:underline">Termos</a>
           </p>
         )}
       </main>
 
-      <Footer />
       <ConsentBanner />
     </div>
   );
