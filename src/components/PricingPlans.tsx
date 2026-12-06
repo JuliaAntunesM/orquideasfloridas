@@ -34,7 +34,7 @@ const PLANS: Plan[] = [
       '3 videoaulas para começar agora',
     ],
     cta: 'GARANTIR POR R$ 10',
-    ctaClass: 'bg-red-600 hover:bg-red-700',
+    ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-red-500',
     badgeClass: 'bg-red-600 text-white',
   },
@@ -54,7 +54,7 @@ const PLANS: Plan[] = [
       'Guias ilustrados sempre atualizados',
     ],
     cta: 'QUERO O PLANO COMPLETO',
-    ctaClass: 'bg-orchid hover:bg-orchid/90',
+    ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-orchid shadow-md',
     badgeClass: 'bg-orchid text-white',
   },
@@ -68,13 +68,13 @@ const PLANS: Plan[] = [
     anchorNote: 'Somando tudo, são mais de R$ 260 em conteúdo — por R$ 99',
     features: [
       'Tudo do Plano Completo',
-      'BÔNUS: Biblioteca extra — orquídeas, flores e plantas ornamentais',
-      'BÔNUS: Guia para deixar a casa verde com outras plantas',
-      'BÔNUS: Multiplicação e mudinhas, do zero ao orquidário',
-      'BÔNUS: Aulas extras de jardinagem e cuidados',
+      'PRESENTE: Biblioteca extra — orquídeas, flores e plantas ornamentais',
+      'PRESENTE: Guia para deixar a casa verde com outras plantas',
+      'PRESENTE: Multiplicação e mudinhas, do zero ao orquidário',
+      'PRESENTE: Aulas extras de jardinagem e cuidados',
     ],
     cta: 'QUERO LEVAR TUDO',
-    ctaClass: 'bg-forest hover:bg-forest/90',
+    ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-forest',
     badgeClass: 'bg-forest text-white',
   },
@@ -87,6 +87,39 @@ function Check() {
     <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-orchid" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 13l4 4L19 7" />
     </svg>
+  );
+}
+
+function Gift() {
+  return (
+    <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13" />
+      <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+      <path d="M12 8c-2.5 0-4.5-1-4.5-2.75S9 2.5 10.5 2.5 12 5 12 8zm0 0c2.5 0 4.5-1 4.5-2.75S15 2.5 13.5 2.5 12 5 12 8z" />
+    </svg>
+  );
+}
+
+function FeatureItem({ text }: { text: string }) {
+  const isGift = text.startsWith('PRESENTE:');
+  if (isGift) {
+    return (
+      <li className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[14px] font-medium text-forest">
+        <Gift />
+        <span>
+          <span className="font-bold uppercase tracking-wide text-amber-700">Presente</span>
+          {' — '}
+          {text.slice('PRESENTE:'.length).trim()}
+        </span>
+      </li>
+    );
+  }
+  return (
+    <li className="flex items-start gap-2.5 rounded-xl border border-line bg-cream px-3.5 py-2.5 text-[14px] font-medium text-forest">
+      <Check />
+      {text}
+    </li>
   );
 }
 
@@ -125,9 +158,9 @@ export function PricingPlans({ perfil, cta }: Props) {
           return (
             <div
               key={plan.id}
-              className={`rounded-2xl border-2 bg-white p-5 text-center shadow-sm transition-opacity ${plan.cardClass} ${disabled ? 'opacity-50' : ''}`}
+              className={`rounded-2xl border-2 bg-white p-5 text-center shadow-sm transition-opacity ${plan.cardClass} ${isFlash && !expired ? 'flash-glow' : ''} ${disabled ? 'opacity-50' : ''}`}
             >
-              <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] ${disabled ? 'bg-line text-ink' : plan.badgeClass}`}>
+              <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] ${disabled ? 'bg-line text-ink' : `${plan.badgeClass} shine`}`}>
                 {disabled ? 'Promoção encerrada' : plan.badge}
               </span>
 
@@ -158,10 +191,7 @@ export function PricingPlans({ perfil, cta }: Props) {
 
               <ul className="mt-4 flex flex-col gap-2 text-left">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 rounded-xl border border-line bg-cream px-3.5 py-2.5 text-[14px] font-medium text-forest">
-                    <Check />
-                    {f}
-                  </li>
+                  <FeatureItem key={f} text={f} />
                 ))}
               </ul>
 
@@ -175,7 +205,7 @@ export function PricingPlans({ perfil, cta }: Props) {
                 type="button"
                 disabled={disabled}
                 onClick={() => analytics.offerClick(`${perfil || 'generico'}:${plan.id}`)}
-                className={`mt-4 min-h-[54px] w-full rounded-2xl px-6 text-[16px] font-bold text-white transition-colors ${disabled ? 'cursor-not-allowed bg-line' : plan.ctaClass}`}
+                className={`mt-4 min-h-[54px] w-full rounded-2xl px-6 text-[16px] font-bold text-white transition-colors ${disabled ? 'cursor-not-allowed bg-line' : `${plan.ctaClass} cta-pulse`}`}
               >
                 {disabled ? 'TEMPO ESGOTADO' : plan.id === 'mensal' && cta ? cta : plan.cta}
               </button>
