@@ -31,7 +31,7 @@ const GENERIC: SalesCopy = {
   headline: 'Aprenda a cuidar das suas orquídeas com o Método RNF',
   subheadline:
     'Um caminho organizado de aprendizado: recuperar, nutrir e florescer — com videoaulas, guias ilustrados e calendários de cuidados.',
-  image: 'resultado_floracao',
+  image: 'vendas',
   benefits: [
     'Videoaulas simples e diretas',
     'Guias ilustrados passo a passo',
@@ -47,7 +47,7 @@ const BY_PROFILE: Record<string, SalesCopy> = {
     headline: 'O caminho para ver suas orquídeas florescerem novamente',
     subheadline:
       'Seu plano foi organizado a partir das suas respostas: entenda os ciclos, ajuste luz, rega e nutrição e prepare suas plantas para novas florações.',
-    image: 'resultado_floracao',
+    image: 'vendas',
     benefits: [
       'Entenda os ciclos naturais de floração',
       'Aprenda os cuidados depois que as flores caem',
@@ -61,7 +61,7 @@ const BY_PROFILE: Record<string, SalesCopy> = {
     headline: 'Cuide ainda melhor das suas orquídeas floridas',
     subheadline:
       'Seu plano valoriza a beleza que você já conquistou: cuidados durante a floração, nutrição e preparação para os próximos ciclos.',
-    image: 'resultado_manutencao',
+    image: 'vendas',
     benefits: [
       'Cuidados certos durante e depois da floração',
       'Como fazer as flores durarem mais',
@@ -75,7 +75,7 @@ const BY_PROFILE: Record<string, SalesCopy> = {
     headline: 'Aprenda a recuperar as orquídeas que você tanto ama',
     subheadline:
       'Seu plano começa pelo essencial: ler os sinais de folhas, raízes e substrato antes de gastar com produtos — e cuidar com segurança.',
-    image: 'resultado_recuperacao',
+    image: 'vendas',
     benefits: [
       'Aprenda a ler folhas, raízes e substrato',
       'Cuidados de recuperação e prevenção',
@@ -89,7 +89,7 @@ const BY_PROFILE: Record<string, SalesCopy> = {
     headline: 'Desenvolva sua coleção de orquídeas com confiança',
     subheadline:
       'Seu plano vai além do básico: variedades, multiplicação e organização do cultivo para uma coleção cada vez mais bonita.',
-    image: 'resultado_colecao',
+    image: 'vendas',
     benefits: [
       'Cuidados específicos para cada variedade',
       'Técnicas de multiplicação e mudinhas',
@@ -103,7 +103,7 @@ const BY_PROFILE: Record<string, SalesCopy> = {
     headline: 'Comece a cultivar orquídeas com confiança desde o início',
     subheadline:
       'Seu plano foi feito para quem está começando: escolha da planta, luz, rega e uma rotina simples de cuidados.',
-    image: 'resultado_iniciante',
+    image: 'vendas',
     benefits: [
       'Como escolher uma orquídea saudável',
       'O básico de luz, rega, vasos e substratos',

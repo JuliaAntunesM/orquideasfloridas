@@ -31,9 +31,10 @@
   { "key": "orquidario_proprio", "file": "orquideas-laranja.jpg", "alt": "Orquidário próprio montado em casa", "brief": "Orquidário com orquídeas laranjas" },
   { "key": "varias_em_casa", "file": "vaso.png", "alt": "Várias orquídeas bonitas decorando a casa", "brief": "Arranjo de orquídeas em ambiente interno" },
   { "key": "colecao_aos_poucos", "file": "tratamento.png", "alt": "Pequena coleção de orquídeas construída aos poucos", "brief": "Poucos vasos, início de coleção" },
-  { "key": "resultado_floracao", "file": "orquideas-laranja.jpg", "alt": "Orquídea com nova floração abundante", "brief": "Floração exuberante, clima de conquista" },
-  { "key": "resultado_manutencao", "file": "flor2.png", "alt": "Orquídeas floridas bem cuidadas em casa", "brief": "Flores duradouras, ambiente harmonioso" },
-  { "key": "resultado_recuperacao", "file": "semflor.png", "alt": "Orquídea recuperando a saúde com cuidados", "brief": "Planta se recuperando, folhas saudáveis" },
-  { "key": "resultado_colecao", "file": "orquidario.png", "alt": "Coleção de orquídeas crescendo com mudas novas", "brief": "Coleção em expansão" },
-  { "key": "resultado_iniciante", "file": "mulhercomorquidea1.png", "alt": "Primeira orquídea saudável cultivada em casa", "brief": "Primeira orquídea, sensação de conquista" }
+  { "key": "resultado_floracao", "file": "senhoracomorquidea.png", "alt": "Senhora segurando orquídea florida", "brief": "Floração exuberante, clima de conquista" },
+  { "key": "resultado_manutencao", "file": "senhoracomorquidea.png", "alt": "Senhora segurando orquídea florida", "brief": "Flores duradouras, ambiente harmonioso" },
+  { "key": "resultado_recuperacao", "file": "senhoracomorquidea.png", "alt": "Senhora segurando orquídea florida", "brief": "Planta se recuperando, folhas saudáveis" },
+  { "key": "resultado_colecao", "file": "senhoracomorquidea.png", "alt": "Senhora segurando orquídea florida", "brief": "Coleção em expansão" },
+  { "key": "resultado_iniciante", "file": "senhoracomorquidea.png", "alt": "Senhora segurando orquídea florida", "brief": "Primeira orquídea, sensação de conquista" },
+  { "key": "vendas", "file": "mulhercomorquidea1.png", "alt": "Mulher com orquídeas floridas", "brief": "Imagem de destaque da página de vendas" }
 ]
