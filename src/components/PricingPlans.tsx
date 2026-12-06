@@ -16,6 +16,7 @@ interface Plan {
   ctaClass: string;
   cardClass: string;
   badgeClass: string;
+  url: string;
 }
 
 const PLANS: Plan[] = [
@@ -37,15 +38,16 @@ const PLANS: Plan[] = [
     ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-red-500',
     badgeClass: 'bg-red-600 text-white',
+    url: 'https://lastlink.com/p/CD0BC5594/checkout-payment/',
   },
   {
     id: 'mensal',
     badge: 'MAIS ESCOLHIDO',
     name: 'Completo',
     tagline: 'O plano inteiro, sempre atualizado',
-    price: 'R$ 37',
+    price: 'R$ 37,90',
     priceSuffix: '/mês',
-    priceNote: 'menos de R$ 1,25 por dia • cancele quando quiser',
+    priceNote: 'menos de R$ 1,27 por dia • cancele quando quiser',
     features: [
       'Tudo do Plano Essencial',
       'Todas as videoaulas do Método RNF',
@@ -57,15 +59,16 @@ const PLANS: Plan[] = [
     ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-orchid shadow-md',
     badgeClass: 'bg-orchid text-white',
+    url: 'https://lastlink.com/p/C3DDBDBE9/checkout-payment/',
   },
   {
     id: 'premium',
     badge: 'LEVA TUDO',
     name: 'Premium',
     tagline: 'Tudo do Completo + uma biblioteca de presente',
-    price: 'R$ 99',
+    price: 'R$ 97,99',
     priceNote: 'pagamento único • acesso imediato',
-    anchorNote: 'Somando tudo, são mais de R$ 260 em conteúdo — por R$ 99',
+    anchorNote: 'Somando tudo, são mais de R$ 260 em conteúdo — por R$ 97,99',
     features: [
       'Tudo do Plano Completo',
       'PRESENTE: Biblioteca extra — orquídeas, flores e plantas ornamentais',
@@ -77,6 +80,7 @@ const PLANS: Plan[] = [
     ctaClass: 'bg-green-600 hover:bg-green-700',
     cardClass: 'border-forest',
     badgeClass: 'bg-forest text-white',
+    url: 'https://lastlink.com/p/CD545735B/checkout-payment/',
   },
 ];
 
@@ -201,21 +205,28 @@ export function PricingPlans({ perfil, cta }: Props) {
                 </p>
               )}
 
-              <button
-                type="button"
-                disabled={disabled}
-                onClick={() => analytics.offerClick(`${perfil || 'generico'}:${plan.id}`)}
-                className={`mt-4 min-h-[54px] w-full rounded-2xl px-6 text-[16px] font-bold text-white transition-colors ${disabled ? 'cursor-not-allowed bg-line' : `${plan.ctaClass} cta-pulse`}`}
-              >
-                {disabled ? 'TEMPO ESGOTADO' : plan.id === 'mensal' && cta ? cta : plan.cta}
-              </button>
+              {disabled ? (
+                <span className="mt-4 flex min-h-[54px] w-full cursor-not-allowed items-center justify-center rounded-2xl bg-line px-6 text-[16px] font-bold text-ink">
+                  TEMPO ESGOTADO
+                </span>
+              ) : (
+                <a
+                  href={plan.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => analytics.offerClick(`${perfil || 'generico'}:${plan.id}`)}
+                  className={`mt-4 flex min-h-[54px] w-full items-center justify-center rounded-2xl px-6 text-center text-[16px] font-bold text-white transition-colors ${plan.ctaClass} cta-pulse`}
+                >
+                  {plan.id === 'mensal' && cta ? cta : plan.cta}
+                </a>
+              )}
             </div>
           );
         })}
       </div>
 
       <p className="mt-4 text-center text-[12px] text-ink">
-        Página de demonstração — integrar aqui o checkout da plataforma de pagamento.
+        Pagamento seguro via LastLink • Acesso imediato após a confirmação
       </p>
     </section>
   );
