@@ -8,6 +8,7 @@ import { generateResult } from '../engine/resultGenerator';
 import { deriveProfile } from '../engine/quizEngine';
 import { OBJECTION_ARGUMENTS } from '../data/educationalMessages';
 import { OFFER } from '../config/offer';
+import { PricingPlans } from '../components/PricingPlans';
 import { analytics } from '../services/analytics';
 
 /**
@@ -181,21 +182,7 @@ export function SalesPage() {
           </p>
         )}
 
-        <div className="mt-8 rounded-2xl border-2 border-forest bg-white p-6 text-center shadow-md">
-          <p className="text-[15px] text-ink">Acesso completo por apenas</p>
-          <p className="mt-1 font-display text-[40px] font-bold text-forest">{OFFER.price}</p>
-          <p className="text-[13px] text-ink">Pagamento único • Acesso imediato na área de membros</p>
-          <button
-            type="button"
-            onClick={() => analytics.offerClick(perfil || 'generico')}
-            className="mt-5 min-h-[56px] w-full rounded-2xl bg-orchid px-6 text-[17px] font-bold text-white transition-colors hover:bg-orchid/90"
-          >
-            {copy.cta}
-          </button>
-          <p className="mt-3 text-[12px] text-ink">
-            Página de demonstração — integrar aqui o checkout da plataforma de pagamento.
-          </p>
-        </div>
+        <PricingPlans perfil={perfil} cta={copy.cta} />
 
         {!session?.completed && (
           <p className="mt-6 text-center text-[14px] text-ink">
