@@ -55,6 +55,9 @@ export function initPixel(): void {
     document.head.appendChild(script);
   }
   w.fbq?.('init', TRACKING.pixelId);
+  // PageView no init: cobre tanto a carga inicial (consentimento já dado)
+  // quanto o momento em que a visitante concede consentimento no banner.
+  w.fbq?.('track', 'PageView');
 }
 
 /** Dispara um evento se o tracking estiver ativo. */

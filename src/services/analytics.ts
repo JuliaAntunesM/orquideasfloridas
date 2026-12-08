@@ -31,7 +31,11 @@ function once(key: string, fn: () => void): void {
 
 export const analytics = {
   pageView(): void {
-    once('PageView', () => track('PageView'));
+    // O PageView real é disparado pelo initPixel (na carga e ao conceder
+    // consentimento). Aqui só registramos o marco interno — disparar o
+    // track aqui duplicaria o evento ou marcaria como "já enviado" antes
+    // do consentimento.
+    once('PageView', () => internal({ event: 'page_view' }));
   },
   quizStart(journey?: string): void {
     once('QuizStart', () => track('QuizStart', { journey }));
@@ -51,6 +55,7 @@ export const analytics = {
     internal({ event: 'result_view', template });
   },
   offerClick(profileSlug: string): void {
+    track('InitiateCheckout', { content_name: profileSlug });
     track('QuizOfferClick', { profile: profileSlug });
     internal({ event: 'offer_click', profile: profileSlug });
   },

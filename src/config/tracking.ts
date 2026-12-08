@@ -8,7 +8,7 @@
  * Nunca enviamos respostas individuais ou dados pessoais para a Meta.
  */
 export const TRACKING = {
-  pixelId: import.meta.env.VITE_META_PIXEL_ID ?? '',
+  pixelId: import.meta.env.VITE_META_PIXEL_ID ?? '409955278741697',
   /** Chaves de consentimento/armazenamento. */
   consentKey: 'of_consent_v1',
   sessionKey: 'of_quiz_v1',
