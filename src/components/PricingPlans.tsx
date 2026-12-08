@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { analytics } from '../services/analytics';
 
 interface Plan {
@@ -28,7 +27,7 @@ const PLANS: Plan[] = [
     price: 'R$ 10',
     oldPrice: 'R$ 37,90',
     priceNote: 'pagamento único • acesso imediato',
-    anchorNote: 'Somente enquanto o tempo durar',
+    anchorNote: 'Preço promocional de lançamento',
     features: [
       'Seu plano de cuidados personalizado',
       'Guia ilustrado do Método RNF',
@@ -66,9 +65,9 @@ const PLANS: Plan[] = [
     badge: 'LEVA TUDO',
     name: 'Premium',
     tagline: 'Tudo do Completo + uma biblioteca de presente',
-    price: 'R$ 97,99',
+    price: 'R$ 97,90',
     priceNote: 'pagamento único • acesso imediato',
-    anchorNote: 'Somando tudo, são mais de R$ 260 em conteúdo — por R$ 97,99',
+    anchorNote: 'Somando tudo, são mais de R$ 260 em conteúdo — por R$ 97,90',
     features: [
       'Tudo do Plano Completo',
       'PRESENTE: Biblioteca extra — orquídeas, flores e plantas ornamentais',
@@ -83,8 +82,6 @@ const PLANS: Plan[] = [
     url: 'https://lastlink.com/p/CD545735B/checkout-payment/',
   },
 ];
-
-const FLASH_SECONDS = 30;
 
 function Check() {
   return (
@@ -133,19 +130,8 @@ interface Props {
   cta?: string;
 }
 
-/** Seção de preços: plano relâmpago com timer, mensal em destaque e premium com bônus. */
+/** Seção de preços: plano essencial em promoção, mensal em destaque e premium com bônus. */
 export function PricingPlans({ perfil, cta }: Props) {
-  const [seconds, setSeconds] = useState(FLASH_SECONDS);
-  const expired = seconds <= 0;
-
-  useEffect(() => {
-    if (expired) return;
-    const t = setInterval(() => setSeconds((s) => s - 1), 1000);
-    return () => clearInterval(t);
-  }, [expired]);
-
-  const timer = `00:${String(Math.max(0, seconds)).padStart(2, '0')}`;
-
   return (
     <section className="mt-8" aria-label="Escolha seu plano">
       <h2 className="text-center font-display text-[22px] font-semibold text-forest">
@@ -158,27 +144,19 @@ export function PricingPlans({ perfil, cta }: Props) {
       <div className="mt-5 flex flex-col gap-4">
         {PLANS.map((plan) => {
           const isFlash = plan.id === 'flash';
-          const disabled = isFlash && expired;
           return (
             <div
               key={plan.id}
-              className={`rounded-2xl border-2 bg-white p-5 text-center shadow-sm transition-opacity ${plan.cardClass} ${isFlash && !expired ? 'flash-glow' : ''} ${disabled ? 'opacity-50' : ''}`}
+              className={`rounded-2xl border-2 bg-white p-5 text-center shadow-sm ${plan.cardClass} ${isFlash ? 'flash-glow' : ''}`}
             >
-              <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] ${disabled ? 'bg-line text-ink' : `${plan.badgeClass} shine`}`}>
-                {disabled ? 'Promoção encerrada' : plan.badge}
+              <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] ${plan.badgeClass} shine`}>
+                {plan.badge}
               </span>
 
               <h3 className="mt-3 font-display text-[20px] font-semibold text-forest">
                 Plano {plan.name}
               </h3>
               <p className="text-[13px] text-ink">{plan.tagline}</p>
-
-              {isFlash && !expired && (
-                <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-1.5 text-[14px] font-bold text-red-700">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" aria-hidden="true" />
-                  Expira em <span className="tabular-nums">{timer}</span>
-                </p>
-              )}
 
               <div className="mt-3 flex items-baseline justify-center gap-2">
                 {plan.oldPrice && (
@@ -205,21 +183,15 @@ export function PricingPlans({ perfil, cta }: Props) {
                 </p>
               )}
 
-              {disabled ? (
-                <span className="mt-4 flex min-h-[54px] w-full cursor-not-allowed items-center justify-center rounded-2xl bg-line px-6 text-[16px] font-bold text-ink">
-                  TEMPO ESGOTADO
-                </span>
-              ) : (
-                <a
-                  href={plan.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => analytics.offerClick(`${perfil || 'generico'}:${plan.id}`)}
-                  className={`mt-4 flex min-h-[54px] w-full items-center justify-center rounded-2xl px-6 text-center text-[16px] font-bold text-white transition-colors ${plan.ctaClass} cta-pulse`}
-                >
-                  {plan.id === 'mensal' && cta ? cta : plan.cta}
-                </a>
-              )}
+              <a
+                href={plan.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => analytics.offerClick(`${perfil || 'generico'}:${plan.id}`)}
+                className={`mt-4 flex min-h-[54px] w-full items-center justify-center rounded-2xl px-6 text-center text-[16px] font-bold text-white transition-colors ${plan.ctaClass} cta-pulse`}
+              >
+                {plan.id === 'mensal' && cta ? cta : plan.cta}
+              </a>
             </div>
           );
         })}
