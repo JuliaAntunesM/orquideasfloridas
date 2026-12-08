@@ -16,6 +16,7 @@
 
 html {
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -25,6 +26,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
@@ -120,8 +124,11 @@ body {
   }
 }
 
+/* backwards: o transform não permanece no elemento após a animação —
+   fill-mode "both"/"forwards" criaria um containing block que quebraria
+   o position: fixed do StickyCTA (o botão ficaria preso ao conteúdo). */
 .screen-enter {
-  animation: screen-in 0.35s ease-out both;
+  animation: screen-in 0.35s ease-out backwards;
 }
 
 @keyframes screen-in {

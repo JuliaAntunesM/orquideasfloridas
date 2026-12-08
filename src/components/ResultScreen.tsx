@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { imageAlt, imageSrc } from '../data/imageManifest';
 import { OFFER } from '../config/offer';
+import { StickyCTA } from './StickyCTA';
 import type { ResultData } from '../types/quiz';
 
 interface Props {
@@ -102,6 +103,8 @@ export function ResultScreen({ result, offerUrl, onOfferClick }: Props) {
       >
         {result.cta}
       </a>
+
+      <StickyCTA label={result.cta} href={offerUrl} onClick={onOfferClick} accent pulsing />
     </div>
   );
 }

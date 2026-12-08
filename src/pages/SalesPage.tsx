@@ -9,6 +9,7 @@ import { deriveProfile } from '../engine/quizEngine';
 import { OBJECTION_ARGUMENTS } from '../data/educationalMessages';
 import { OFFER } from '../config/offer';
 import { PricingPlans } from '../components/PricingPlans';
+import { StickyCTA } from '../components/StickyCTA';
 import { analytics } from '../services/analytics';
 
 /**
@@ -192,6 +193,8 @@ export function SalesPage() {
             </Link>
           </p>
         )}
+
+        <StickyCTA label="VER PLANOS E PREÇOS" href="#planos" pulsing />
       </main>
 
       <Footer />

@@ -133,7 +133,7 @@ interface Props {
 /** Seção de preços: plano essencial em promoção, mensal em destaque e premium com bônus. */
 export function PricingPlans({ perfil, cta }: Props) {
   return (
-    <section className="mt-8" aria-label="Escolha seu plano">
+    <section id="planos" className="mt-8 scroll-mt-6" aria-label="Escolha seu plano">
       <h2 className="text-center font-display text-[22px] font-semibold text-forest">
         Escolha como quer receber seu plano
       </h2>
