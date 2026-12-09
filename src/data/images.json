@@ -1,40 +1,236 @@
 [
-  { "key": "floridas", "file": "rosa.png", "alt": "Orquídea saudável cheia de flores rosas", "brief": "Phalaenopsis florida, flores abundantes" },
-  { "key": "sem_flores", "file": "sem.flor.png", "alt": "Orquídea com folhas verdes saudáveis, sem flores", "brief": "Orquídea só com folhas verdes" },
-  { "key": "enfraquecidas", "file": "seca.png", "alt": "Orquídea com flores murchas e hastes secas", "brief": "Hastes com flores secas/murchas" },
-  { "key": "colecao_mista", "file": "varios.vasos.png", "alt": "Várias orquídeas em condições diferentes", "brief": "Vários vasos com orquídeas variadas" },
-  { "key": "iniciante", "file": "mulhere2.png", "alt": "Mulher sorrindo com orquídea florida", "brief": "Mulher segurando orquídea florida" },
-  { "key": "folhas_amarelas", "file": "morta.png", "alt": "Folhas de orquídea amareladas ou murchas", "brief": "Close em folhas amarelando" },
-  { "key": "raizes_problemas", "file": "raizpodre.png", "alt": "Raízes de orquídea secas ou escurecidas", "brief": "Raízes saudáveis versus podres" },
-  { "key": "pragas", "file": "morta2.png", "alt": "Orquídea com sinais de doença ou pragas", "brief": "Planta doente, quase sem folhas" },
-  { "key": "planta_fraca", "file": "seca.png", "alt": "Orquídea enfraquecida em vaso", "brief": "Planta murcha em vaso simples" },
-  { "key": "flores_duradouras", "file": "rosa.png", "alt": "Orquídea florida em ambiente residencial", "brief": "Phalaenopsis florida" },
-  { "key": "nova_haste", "file": "roxa.png", "alt": "Orquídea saudável com nova haste floral crescendo", "brief": "Haste floral com botões se formando" },
-  { "key": "mudinhas", "file": "tratamento2.png", "alt": "Mudinhas de orquídea em vasos pequenos", "brief": "Planta jovem em vasinho" },
-  { "key": "colecao_bonita", "file": "vaso.png", "alt": "Coleção bonita e organizada de orquídeas", "brief": "Arranjo de orquídeas floridas" },
-  { "key": "maos_raizes", "file": "raizpodre.png", "alt": "Raízes de orquídea sendo examinadas", "brief": "Raízes saudáveis versus ressecadas" },
-  { "key": "primeira_orquidea", "file": "roxa.png", "alt": "Orquídea florida em ambiente residencial aconchegante", "brief": "Orquídea florida, ambiente acolhedor" },
-  { "key": "dentro_casa", "file": "vaso.png", "alt": "Orquídea cultivada dentro de casa", "brief": "Arranjo de orquídeas dentro de casa" },
-  { "key": "varanda", "file": "amarelas.png", "alt": "Orquídeas em varanda ou sacada de apartamento", "brief": "Orquídeas floridas na varanda" },
-  { "key": "quintal", "file": "arvore.png", "alt": "Orquídeas em quintal ou jardim residencial", "brief": "Orquídeas presas em tronco de árvore" },
-  { "key": "orquidario", "file": "orquidario.png", "alt": "Pequeno orquidário residencial com várias plantas", "brief": "Orquidário com orquídeas variadas" },
-  { "key": "regando", "file": "morta.tratamento.png", "alt": "Orquídea sendo regada com cuidado", "brief": "Regando orquídea em vaso" },
-  { "key": "flores_abundantes", "file": "laranja.png", "alt": "Orquídea com muitas flores bonitas e abundantes", "brief": "Haste cheia de flores abertas" },
-  { "key": "plantas_fortes", "file": "tratamento3.png", "alt": "Orquídea forte com folhas verdes e raízes saudáveis", "brief": "Planta vigorosa, raízes no vaso" },
-  { "key": "cantinho_florido", "file": "rosas.png", "alt": "Cantinho da casa decorado com orquídeas floridas", "brief": "Orquídeas floridas decorando o ambiente" },
-  { "key": "variedades_flor", "file": "amarela.png", "alt": "Diferentes variedades de orquídeas florescendo", "brief": "Variedades com cores diferentes" },
-  { "key": "folhas_raizes_saudaveis", "file": "sem.flor.png", "alt": "Folhas verdes e raízes saudáveis de orquídea", "brief": "Close em folhas viçosas e raízes" },
-  { "key": "recuperada_vida", "file": "morta.tratamento.png", "alt": "Orquídea recuperada, cheia de vida", "brief": "Planta em recuperação sendo tratada" },
-  { "key": "rotina_cuidados", "file": "senhora.png", "alt": "Rotina tranquila de cuidados com orquídeas", "brief": "Mulher madura cuidando das plantas" },
-  { "key": "especies_variedades", "file": "azul.png", "alt": "Várias espécies e variedades de orquídeas juntas", "brief": "Espécies diferentes com cores variadas" },
-  { "key": "varanda_flores", "file": "rosas.png", "alt": "Varanda cheia de orquídeas floridas", "brief": "Varanda com orquídeas floridas" },
-  { "key": "orquidario_proprio", "file": "orquidario.png", "alt": "Orquidário próprio montado em casa", "brief": "Orquidário com orquídeas" },
-  { "key": "varias_em_casa", "file": "vaso.png", "alt": "Várias orquídeas bonitas decorando a casa", "brief": "Arranjo de orquídeas em ambiente interno" },
-  { "key": "colecao_aos_poucos", "file": "tratamento4.png", "alt": "Pequena coleção de orquídeas construída aos poucos", "brief": "Cuidando das primeiras plantas" },
-  { "key": "resultado_floracao", "file": "senhora.png", "alt": "Senhora segurando orquídea florida", "brief": "Floração exuberante, clima de conquista" },
-  { "key": "resultado_manutencao", "file": "senhora.png", "alt": "Senhora segurando orquídea florida", "brief": "Flores duradouras, ambiente harmonioso" },
-  { "key": "resultado_recuperacao", "file": "senhora.png", "alt": "Senhora segurando orquídea florida", "brief": "Planta se recuperando" },
-  { "key": "resultado_colecao", "file": "senhora.png", "alt": "Senhora segurando orquídea florida", "brief": "Coleção em expansão" },
-  { "key": "resultado_iniciante", "file": "senhora.png", "alt": "Senhora segurando orquídea florida", "brief": "Primeira orquídea, sensação de conquista" },
-  { "key": "vendas", "file": "mulher.png", "alt": "Mulher com orquídeas floridas", "brief": "Imagem de destaque da página de vendas" }
+  {
+    "key": "floridas",
+    "file": "rosa.png",
+    "alt": "Orquídea saudável cheia de flores rosas",
+    "brief": "Phalaenopsis florida, flores abundantes"
+  },
+  {
+    "key": "sem_flores",
+    "file": "sem.flor.png",
+    "alt": "Orquídea com folhas verdes saudáveis, sem flores",
+    "brief": "Orquídea só com folhas verdes"
+  },
+  {
+    "key": "enfraquecidas",
+    "file": "seca.png",
+    "alt": "Orquídea com flores murchas e hastes secas",
+    "brief": "Hastes com flores secas/murchas"
+  },
+  {
+    "key": "colecao_mista",
+    "file": "varios.vasos.png",
+    "alt": "Várias orquídeas em condições diferentes",
+    "brief": "Vários vasos com orquídeas variadas"
+  },
+  {
+    "key": "iniciante",
+    "file": "mulhere2.png",
+    "alt": "Mulher sorrindo com orquídea florida",
+    "brief": "Mulher segurando orquídea florida"
+  },
+  {
+    "key": "folhas_amarelas",
+    "file": "morta.png",
+    "alt": "Folhas de orquídea amareladas ou murchas",
+    "brief": "Close em folhas amarelando"
+  },
+  {
+    "key": "raizes_problemas",
+    "file": "raizpodre.png",
+    "alt": "Raízes de orquídea secas ou escurecidas",
+    "brief": "Raízes saudáveis versus podres"
+  },
+  {
+    "key": "pragas",
+    "file": "morta2.png",
+    "alt": "Orquídea com sinais de doença ou pragas",
+    "brief": "Planta doente, quase sem folhas"
+  },
+  {
+    "key": "planta_fraca",
+    "file": "seca.png",
+    "alt": "Orquídea enfraquecida em vaso",
+    "brief": "Planta murcha em vaso simples"
+  },
+  {
+    "key": "flores_duradouras",
+    "file": "rosa.png",
+    "alt": "Orquídea florida em ambiente residencial",
+    "brief": "Phalaenopsis florida"
+  },
+  {
+    "key": "nova_haste",
+    "file": "roxa.png",
+    "alt": "Orquídea saudável com nova haste floral crescendo",
+    "brief": "Haste floral com botões se formando"
+  },
+  {
+    "key": "mudinhas",
+    "file": "tratamento2.png",
+    "alt": "Mudinhas de orquídea em vasos pequenos",
+    "brief": "Planta jovem em vasinho"
+  },
+  {
+    "key": "colecao_bonita",
+    "file": "vaso.png",
+    "alt": "Coleção bonita e organizada de orquídeas",
+    "brief": "Arranjo de orquídeas floridas"
+  },
+  {
+    "key": "maos_raizes",
+    "file": "raizpodre.png",
+    "alt": "Raízes de orquídea sendo examinadas",
+    "brief": "Raízes saudáveis versus ressecadas"
+  },
+  {
+    "key": "primeira_orquidea",
+    "file": "roxa.png",
+    "alt": "Orquídea florida em ambiente residencial aconchegante",
+    "brief": "Orquídea florida, ambiente acolhedor"
+  },
+  {
+    "key": "dentro_casa",
+    "file": "vaso.png",
+    "alt": "Orquídea cultivada dentro de casa",
+    "brief": "Arranjo de orquídeas dentro de casa"
+  },
+  {
+    "key": "varanda",
+    "file": "amarelas.png",
+    "alt": "Orquídeas em varanda ou sacada de apartamento",
+    "brief": "Orquídeas floridas na varanda"
+  },
+  {
+    "key": "quintal",
+    "file": "arvore.png",
+    "alt": "Orquídeas em quintal ou jardim residencial",
+    "brief": "Orquídeas presas em tronco de árvore"
+  },
+  {
+    "key": "orquidario",
+    "file": "orquidario.png",
+    "alt": "Pequeno orquidário residencial com várias plantas",
+    "brief": "Orquidário com orquídeas variadas"
+  },
+  {
+    "key": "regando",
+    "file": "morta.tratamento.png",
+    "alt": "Orquídea sendo regada com cuidado",
+    "brief": "Regando orquídea em vaso"
+  },
+  {
+    "key": "flores_abundantes",
+    "file": "laranja.png",
+    "alt": "Orquídea com muitas flores bonitas e abundantes",
+    "brief": "Haste cheia de flores abertas"
+  },
+  {
+    "key": "plantas_fortes",
+    "file": "tratamento3.png",
+    "alt": "Orquídea forte com folhas verdes e raízes saudáveis",
+    "brief": "Planta vigorosa, raízes no vaso"
+  },
+  {
+    "key": "cantinho_florido",
+    "file": "rosas.png",
+    "alt": "Cantinho da casa decorado com orquídeas floridas",
+    "brief": "Orquídeas floridas decorando o ambiente"
+  },
+  {
+    "key": "variedades_flor",
+    "file": "amarela.png",
+    "alt": "Diferentes variedades de orquídeas florescendo",
+    "brief": "Variedades com cores diferentes"
+  },
+  {
+    "key": "folhas_raizes_saudaveis",
+    "file": "sem.flor.png",
+    "alt": "Folhas verdes e raízes saudáveis de orquídea",
+    "brief": "Close em folhas viçosas e raízes"
+  },
+  {
+    "key": "recuperada_vida",
+    "file": "morta.tratamento.png",
+    "alt": "Orquídea recuperada, cheia de vida",
+    "brief": "Planta em recuperação sendo tratada"
+  },
+  {
+    "key": "rotina_cuidados",
+    "file": "senhora.png",
+    "alt": "Rotina tranquila de cuidados com orquídeas",
+    "brief": "Mulher madura cuidando das plantas"
+  },
+  {
+    "key": "especies_variedades",
+    "file": "azul.png",
+    "alt": "Várias espécies e variedades de orquídeas juntas",
+    "brief": "Espécies diferentes com cores variadas"
+  },
+  {
+    "key": "varanda_flores",
+    "file": "rosas.png",
+    "alt": "Varanda cheia de orquídeas floridas",
+    "brief": "Varanda com orquídeas floridas"
+  },
+  {
+    "key": "orquidario_proprio",
+    "file": "orquidario.png",
+    "alt": "Orquidário próprio montado em casa",
+    "brief": "Orquidário com orquídeas"
+  },
+  {
+    "key": "varias_em_casa",
+    "file": "vaso.png",
+    "alt": "Várias orquídeas bonitas decorando a casa",
+    "brief": "Arranjo de orquídeas em ambiente interno"
+  },
+  {
+    "key": "colecao_aos_poucos",
+    "file": "tratamento4.png",
+    "alt": "Pequena coleção de orquídeas construída aos poucos",
+    "brief": "Cuidando das primeiras plantas"
+  },
+  {
+    "key": "resultado_floracao",
+    "file": "senhora.png",
+    "alt": "Senhora segurando orquídea florida",
+    "brief": "Floração exuberante, clima de conquista"
+  },
+  {
+    "key": "resultado_manutencao",
+    "file": "senhora.png",
+    "alt": "Senhora segurando orquídea florida",
+    "brief": "Flores duradouras, ambiente harmonioso"
+  },
+  {
+    "key": "resultado_recuperacao",
+    "file": "senhora.png",
+    "alt": "Senhora segurando orquídea florida",
+    "brief": "Planta se recuperando"
+  },
+  {
+    "key": "resultado_colecao",
+    "file": "senhora.png",
+    "alt": "Senhora segurando orquídea florida",
+    "brief": "Coleção em expansão"
+  },
+  {
+    "key": "resultado_iniciante",
+    "file": "senhora.png",
+    "alt": "Senhora segurando orquídea florida",
+    "brief": "Primeira orquídea, sensação de conquista"
+  },
+  {
+    "key": "vendas",
+    "file": "mulher.png",
+    "alt": "Mulher com orquídeas floridas",
+    "brief": "Imagem de destaque da página de vendas"
+  },
+  {
+    "key": "capaaula",
+    "file": "capaaula.png",
+    "alt": "Professora do Metodo RNF sendo entrevistada cercada de orquideas floridas",
+    "brief": "Capa da videoaula - entrevista"
+  }
 ]

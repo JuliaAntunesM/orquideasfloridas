@@ -6,6 +6,7 @@ import { imageAlt, imageSrc } from '../../data/imageManifest';
 
 interface Props {
   previewDone: boolean;
+  checkoutUrl: string;
   onDone: () => void;
 }
 
@@ -29,18 +30,21 @@ function fmt(s: number): string {
  * adianta — o range precisa ter sido tocado. A velocidade fica presa
  * em 1x e o seek não passa do ponto já assistido.
  */
-export function PreviewPlayer({ previewDone, onDone }: Props) {
+export function PreviewPlayer({ previewDone, checkoutUrl, onDone }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [watched, setWatched] = useState(0);
   const [position, setPosition] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [videoError, setVideoError] = useState(false);
   const firedRef = useRef(new Set<number>());
 
   const v = () => videoRef.current;
-  const limit = AULAS.previewSeconds;
+  // O bloqueio acontece no que vier primeiro: o fim do vídeo ou o
+  // limite de prévia configurado (30s no spec).
+  const limit = duration > 0 ? Math.min(AULAS.previewSeconds, duration) : AULAS.previewSeconds;
   const progress = Math.min(1, watched / limit);
 
   const handlePlay = async () => {
@@ -82,6 +86,18 @@ export function PreviewPlayer({ previewDone, onDone }: Props) {
     }
   };
 
+  const handleEnded = () => {
+    if (!previewDone) {
+      setPlaying(false);
+      onDone();
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    const video = v();
+    if (video && Number.isFinite(video.duration)) setDuration(video.duration);
+  };
+
   const handleSeeking = () => {
     const video = v();
     if (!video || previewDone) return;
@@ -101,13 +117,13 @@ export function PreviewPlayer({ previewDone, onDone }: Props) {
     setMuted(video.muted);
   };
 
-  const poster = imageSrc('vendas');
+  const poster = imageSrc('capaaula');
 
   return (
     <div className="mx-auto w-full max-w-[520px]">
       <div
         id="aula-gratuita"
-        className="relative aspect-video w-full overflow-hidden rounded-2xl bg-forest shadow-lg scroll-mt-4"
+        className={`relative aspect-video w-full overflow-hidden rounded-2xl bg-forest shadow-lg scroll-mt-4 ${!started && !previewDone && !videoError ? 'cta-pulse' : ''}`}
       >
         {/* Player real — sem controls nativos: o scrub permitiria pular os 30s */}
         <video
@@ -120,6 +136,8 @@ export function PreviewPlayer({ previewDone, onDone }: Props) {
           onTimeUpdate={handleTimeUpdate}
           onSeeking={handleSeeking}
           onRateChange={handleRateChange}
+          onEnded={handleEnded}
+          onLoadedMetadata={handleLoadedMetadata}
           onPause={() => setPlaying(false)}
           onPlay={() => setPlaying(true)}
           onError={() => setVideoError(true)}
@@ -130,7 +148,7 @@ export function PreviewPlayer({ previewDone, onDone }: Props) {
         {/* Capa antes do play (ou se o vídeo ainda não existir) */}
         {(!started || videoError) && !previewDone && (
           <div className="absolute inset-0">
-            <img src={poster} alt={imageAlt('vendas')} className="h-full w-full object-cover" />
+            <img src={poster} alt={imageAlt('capaaula')} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-forest/35" />
 
             <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-forest">
@@ -211,19 +229,28 @@ export function PreviewPlayer({ previewDone, onDone }: Props) {
         {previewDone && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-forest/70 backdrop-blur-sm">
             <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-            <div className="relative flex flex-col items-center px-6 text-center">
-              <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/15 shadow-lg lock-sway">
-                <svg viewBox="0 0 24 24" className="h-9 w-9 text-amber-300" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <div className="relative flex flex-col items-center px-5 text-center">
+              <span className="flex h-[64px] w-[64px] items-center justify-center rounded-full bg-white/15 shadow-lg lock-sway">
+                <svg viewBox="0 0 24 24" className="h-8 w-8 text-amber-300" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="4" y="11" width="16" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                 </svg>
               </span>
-              <p className="mt-4 font-display text-[20px] font-semibold text-white">
-                Você chegou à parte exclusiva desta aula!
+              <p className="mt-3 font-display text-[19px] font-semibold leading-tight text-white">
+                Você chegou à parte exclusiva da entrevista!
               </p>
               <p className="mt-1 text-[13px] text-white/85">
-                A continuação está disponível para alunas do Método RNF.
+                Para assistir à entrevista completa, clique no link abaixo.
               </p>
+              <a
+                href={checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => aulasAnalytics.unlockButtonClicked('player-lock')}
+                className="cta-pulse mt-4 flex min-h-[48px] items-center justify-center rounded-2xl bg-orchid px-6 text-center text-[15px] font-bold text-white transition-colors hover:bg-orchid/90"
+              >
+                DESBLOQUEAR SEGREDO COMPLETO
+              </a>
             </div>
           </div>
         )}

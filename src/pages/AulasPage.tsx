@@ -67,14 +67,19 @@ export function AulasPage() {
           {/* Videoaula de prévia — mecanismo principal de conversão */}
           <section className="mt-6 text-center">
             <h2 className="font-display text-[22px] font-semibold leading-tight text-forest sm:text-[26px]">
-              O segredo das orquídeas que sempre voltam a florescer
+              Assista como essa mulher recuperou a orquídea que ganhou de
+              presente do Dia das Mães — quando estava prestes a perdê-la
             </h2>
             <p className="mx-auto mt-2 max-w-[440px] text-[14px] leading-relaxed text-ink">
-              Descubra um detalhe que muitas pessoas ignoram e que pode fazer
-              toda a diferença na floração das suas orquídeas.
+              Uma entrevista que revela o detalhe que mudou tudo para as
+              orquídeas dela — e pode mudar para as suas.
             </p>
             <div className="mt-4">
-              <PreviewPlayer previewDone={previewDone} onDone={handlePreviewDone} />
+              <PreviewPlayer
+                previewDone={previewDone}
+                checkoutUrl={checkoutUrl}
+                onDone={handlePreviewDone}
+              />
             </div>
           </section>
 
