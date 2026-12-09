@@ -127,6 +127,20 @@ body {
 /* backwards: o transform não permanece no elemento após a animação —
    fill-mode "both"/"forwards" criaria um containing block que quebraria
    o position: fixed do StickyCTA (o botão ficaria preso ao conteúdo). */
+/* Balanço suave do cadeado na tela de bloqueio da aula. */
+@keyframes lock-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+.lock-sway {
+  animation: lock-sway 2.2s ease-in-out infinite;
+}
+
 .screen-enter {
   animation: screen-in 0.35s ease-out backwards;
 }

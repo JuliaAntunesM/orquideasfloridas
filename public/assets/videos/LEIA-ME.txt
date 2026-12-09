@@ -1,0 +1,9 @@
+Coloque aqui os vídeos da plataforma de aulas:
+
+  aula-gratuita.mp4  — prévia pública (os primeiros ~30s serão gratuitos)
+  aula-gratuita.vtt  — legendas em português (opcional)
+  aula-completa.mp4  — continuação premium (mover para área privada quando
+                       a área de aluna estiver ativa — NUNCA deixar o
+                       arquivo completo público nesta pasta)
+
+Caminhos configuráveis em src/aulas/config.ts (AULAS.videos).
