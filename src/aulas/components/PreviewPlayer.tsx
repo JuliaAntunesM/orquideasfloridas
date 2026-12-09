@@ -123,7 +123,7 @@ export function PreviewPlayer({ previewDone, checkoutUrl, onDone }: Props) {
     <div className="mx-auto w-full max-w-[520px]">
       <div
         id="aula-gratuita"
-        className={`relative aspect-video w-full overflow-hidden rounded-2xl bg-forest shadow-lg scroll-mt-4 ${!started && !previewDone && !videoError ? 'cta-pulse' : ''}`}
+        className={`relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-forest shadow-lg scroll-mt-4 ${!started && !previewDone && !videoError ? 'cta-pulse' : ''}`}
       >
         {/* Player real — sem controls nativos: o scrub permitiria pular os 30s */}
         <video
